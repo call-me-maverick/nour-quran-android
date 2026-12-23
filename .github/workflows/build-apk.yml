@@ -1,0 +1,73 @@
+
+name: Build Nour Quran APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+
+      - name: Install Capacitor
+        run: |
+          npm init -y
+          npm install --save-exact @capacitor/core@9.1.1 @capacitor/android@9.1.1
+          npm install --save-dev --save-exact @capacitor/cli@9.1.1
+
+      - name: Prepare website files
+        run: |
+          mkdir -p www
+          cp index.html app.js styles.css icon.svg manifest.webmanifest service-worker.js www/
+
+      - name: Create Capacitor configuration
+        run: |
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.callmemaverick.nourquran",
+            "appName": "Nour Quran",
+            "webDir": "www"
+          }
+          EOF
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Sync application
+        run: npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: nour-quran-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
