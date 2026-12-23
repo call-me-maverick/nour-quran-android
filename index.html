@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#123b32" />
+  <meta name="description" content="مصحف نور — رفيقك للقراءة والمراجعة وخطة ختم القرآن الكريم." />
+  <title>نور | المصحف الشريف</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="نور - الصفحة الرئيسية" data-view-link="home">
+        <span class="brand-mark" aria-hidden="true">ن</span>
+        <span><strong>نُور</strong><small>رفيق رحلتك مع القرآن</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="offline-status" id="networkStatus"><i></i> متصل</span>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">◐</button>
+        <button class="install-btn" id="installBtn" type="button" hidden>تثبيت التطبيق <span>↓</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view active" id="view-home" aria-labelledby="homeTitle">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <span class="eyebrow">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</span>
+            <h1 id="homeTitle">اجعل للقرآن<br /><em>موعدًا كل يوم</em></h1>
+            <p>اقرأ بتدبّر، وراجع بثبات، وخطّط لختمتك خطوة بخطوة.</p>
+            <button class="primary-btn" id="continueBtn" type="button">تابع القراءة <span>←</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="arch arch-one"></div><div class="arch arch-two"></div>
+            <div class="book"><div class="book-spine"></div><div class="book-page"></div><div class="book-page second"></div><div class="book-star">✦</div></div>
+            <span class="art-spark spark-one">✧</span><span class="art-spark spark-two">✦</span>
+          </div>
+          <div class="hero-foot"><span>﴿ وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ ﴾</span><span>الحديد: ٤</span></div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">إنجازك اليوم</span><h2>وردك اليومي</h2></div><button class="text-btn" data-go="plan" type="button">إدارة الخطة ←</button></div>
+        <div class="dashboard-grid">
+          <article class="progress-card">
+            <div class="progress-top"><div><span class="muted-label">صفحات قرأتها اليوم</span><strong class="big-number" id="pagesReadText">٠ <small>/ ٢٠</small></strong></div><span class="progress-icon">۞</span></div>
+            <div class="progress-track"><span id="dailyProgressBar"></span></div>
+            <div class="progress-bottom"><span id="dailyProgressLabel">بداية طيبة، افتح المصحف وابدأ وردك.</span><button id="addPageBtn" type="button" class="add-page-btn" aria-label="تسجيل قراءة صفحة">+ صفحة</button></div>
+          </article>
+          <article class="stat-card"><span class="stat-icon">✧</span><span class="muted-label">علاماتك المرجعية</span><strong id="bookmarkCount">٠</strong><button class="text-btn" data-go="reader" type="button">افتح المحفوظات ←</button></article>
+          <article class="stat-card"><span class="stat-icon">۞</span><span class="muted-label">مدة الختمة</span><strong id="planDuration">٣٠ <small>يومًا</small></strong><button class="text-btn" data-go="plan" type="button">تعديل الخطة ←</button></article>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">ابدأ من حيث تحب</span><h2>مساحتك مع القرآن</h2></div></div>
+        <div class="action-grid">
+          <button class="action-card" data-go="reader" type="button"><span class="action-symbol green">۞</span><span><strong>قراءة المصحف</strong><small>السور والآيات بترتيب المصحف</small></span><b>←</b></button>
+          <button class="action-card" data-go="review" type="button"><span class="action-symbol gold">✧</span><span><strong>مراجعة الحفظ</strong><small>اختبر حفظك آيةً بعد آية</small></span><b>←</b></button>
+          <button class="action-card" data-go="plan" type="button"><span class="action-symbol blue">◷</span><span><strong>خطة الختمة</strong><small>نظّم وردك وتابع تقدمك</small></span><b>←</b></button>
+        </div>
+
+        <div class="last-read-card" id="lastReadCard">
+          <div class="last-read-icon">📖</div><div><span class="muted-label">آخر موضع وصلت إليه</span><strong id="lastReadName">لم تبدأ القراءة بعد</strong><small id="lastReadDetail">اختر سورة وابدأ رحلتك.</small></div><button type="button" id="lastReadBtn" aria-label="العودة لآخر موضع">←</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-reader" aria-labelledby="readerTitle">
+        <div class="page-heading"><div><span class="eyebrow">المصحف الشريف</span><h1 id="readerTitle">ورد التلاوة</h1><p>اختر السورة، واقرأ على مهل.</p></div><span class="ornament">۞</span></div>
+        <div class="reader-toolbar">
+          <label class="select-wrap"><span>السورة</span><select id="surahSelect" aria-label="اختر السورة"><option value="1">جاري تحميل السور...</option></select></label>
+          <div class="reader-actions"><button class="soft-btn" id="prevSurahBtn" type="button">السابق</button><button class="soft-btn" id="nextSurahBtn" type="button">التالي</button></div>
+        </div>
+        <div class="surah-banner" id="surahBanner"><span>سُورَةُ الْفَاتِحَة</span><small>مكية · ٧ آيات</small></div>
+        <section class="audio-panel" aria-label="مشغل تلاوة المنشاوي">
+          <div class="audio-heading">
+            <span class="audio-icon" aria-hidden="true">♫</span>
+            <div class="audio-title"><strong>التلاوة الصوتية</strong><small>الشيخ محمد صديق المنشاوي · مرتل · 64 kbps</small></div>
+            <span class="reciter-chip">المنشاوي · 64 kbps</span>
+          </div>
+          <div class="audio-settings">
+            <label class="repeat-select"><span>تكرار كل آية</span>
+              <select id="repeatCountSelect" aria-label="عدد مرات تكرار كل آية">
+                <option value="1">مرة واحدة</option><option value="2">مرتان</option><option value="3" selected>٣ مرات</option><option value="5">٥ مرات</option><option value="10">١٠ مرات</option>
+              </select>
+            </label>
+            <span class="audio-status" id="audioStatus" role="status" aria-live="polite">جاهز للتشغيل · ابدأ من الآية المحددة</span>
+          </div>
+          <audio id="audioPlayer" controls preload="none" aria-label="تلاوة القرآن بصوت الشيخ المنشاوي مرتل"></audio>
+          <div class="audio-actions">
+            <button class="soft-btn" id="prevAyahAudioBtn" type="button" title="الآية السابقة">السابقة</button>
+            <button class="primary-btn audio-play-btn" id="playAudioBtn" type="button">▶ تشغيل من الآية المحددة</button>
+            <button class="soft-btn" id="nextAyahAudioBtn" type="button" title="الآية التالية">التالية</button>
+            <button class="audio-stop-btn" id="stopAudioBtn" type="button">إيقاف</button>
+          </div>
+          <div class="audio-download-box">
+            <div class="download-heading">
+              <div><strong>التشغيل دون إنترنت</strong><small>نزّل السورة كاملة أو آية واحدة للاحتفاظ بها على هذا الجهاز.</small></div>
+              <span class="download-count" id="audioDownloadCount">٠ / ٠</span>
+            </div>
+            <div class="download-actions">
+              <button class="primary-btn" id="downloadSurahBtn" type="button">↓ تنزيل السورة الحالية</button>
+              <button class="soft-btn" id="deleteSurahAudioBtn" type="button">حذف تنزيل السورة</button>
+              <button class="audio-stop-btn" id="cancelAudioDownloadBtn" type="button" hidden>إلغاء التنزيل</button>
+            </div>
+            <div class="download-progress-track" id="downloadProgressTrack" hidden><span id="downloadProgressBar"></span></div>
+            <div class="download-foot"><span id="downloadProgressText" role="status" aria-live="polite">يمكنك أيضًا تنزيل أي آية من زر السهم بجوارها.</span><span id="audioStorageText"></span></div>
+          </div>
+          <p class="audio-note">بعد تنزيل الآية أو السورة، سيعمل زر التشغيل دون اتصال. ملفات الصوت محفوظة محليًا، ويمكن حذفها في أي وقت لتوفير المساحة.</p>
+        </section>
+        <div class="reader-tools-row"><span id="readerLoading" class="loading-label">يتم تحميل الآيات...</span><button id="bookmarkCurrentBtn" class="text-btn" type="button">☆ حفظ آخر موضع</button></div>
+        <details class="saved-panel"><summary>المواضع المحفوظة <span id="savedCount">٠</span></summary><div id="savedList" class="saved-list"></div></details>
+        <div id="ayahList" class="ayah-list" aria-live="polite"></div>
+        <div class="source-note">نص الآيات من AlQuran Cloud، والتلاوة المرتلة 64 kbps من مشروع ملفات المنشاوي آية بآية. <a href="https://alquran.cloud/api" target="_blank" rel="noopener">مصدر النص</a> · <a href="https://github.com/aziz1media/minshawi-new-murattal-64" target="_blank" rel="noopener">مصدر التلاوة</a>.</div>
+      </section>
+
+      <section class="view" id="view-review" aria-labelledby="reviewTitle">
+        <div class="page-heading"><div><span class="eyebrow">ثبّت ما حفظت</span><h1 id="reviewTitle">مراجعة الحفظ</h1><p>اختر سورة، ثم حاول استحضار الآية قبل إظهارها.</p></div><span class="ornament">✧</span></div>
+        <div class="review-settings">
+          <label class="select-wrap"><span>سورة المراجعة</span><select id="reviewSurahSelect"><option value="1">جاري تحميل السور...</option></select></label>
+          <button class="soft-btn" id="randomReviewBtn" type="button">آية عشوائية ✧</button>
+        </div>
+        <div class="review-card">
+          <div class="review-meta"><span id="reviewSurahName">سورة الفاتحة</span><span id="reviewAyahPosition">الآية ١</span></div>
+          <div class="review-ayah" id="reviewAyahText">جاري تحميل الآية...</div>
+          <div class="reveal-placeholder" id="revealPlaceholder" hidden>حاول تذكّر الآية، ثم اضغط «إظهار الآية».</div>
+          <div class="review-controls"><button class="primary-btn" id="revealBtn" type="button">إظهار الآية</button><button class="soft-btn" id="nextReviewBtn" type="button">الآية التالية ←</button></div>
+        </div>
+        <p class="review-tip">تلميح: اقرأ الآية بصوتك، ثم اربطها بما قبلها وما بعدها. المراجعة هنا أداة مساعدة وليست بديلًا عن التسميع على معلّم متقن.</p>
+      </section>
+
+      <section class="view" id="view-plan" aria-labelledby="planTitle">
+        <div class="page-heading"><div><span class="eyebrow">خطوة ثابتة كل يوم</span><h1 id="planTitle">خطة ختم القرآن</h1><p>اختر المدة المناسبة لك، وسنحسب متوسط وردك اليومي.</p></div><span class="ornament">◷</span></div>
+        <article class="plan-main-card">
+          <label class="plan-select-label" for="planDays">أريد ختم القرآن خلال</label>
+          <select id="planDays" class="plan-select"><option value="30">٣٠ يومًا</option><option value="20">٢٠ يومًا</option><option value="15">١٥ يومًا</option><option value="10">١٠ أيام</option><option value="60">٦٠ يومًا</option></select>
+          <div class="plan-result"><div><span class="muted-label">متوسط الورد اليومي</span><strong id="pagesPerDay">٢٠ صفحة</strong><small>من أصل ٦٠٤ صفحات تقريبًا في مصحف المدينة</small></div><div class="plan-emblem">۞</div></div>
+        </article>
+        <div class="section-heading"><div><span class="eyebrow">متابعة اليوم</span><h2>إنجاز وردك</h2></div></div>
+        <article class="today-card"><div class="today-count"><strong id="planPagesRead">٠</strong><span>صفحة مسجلة اليوم</span></div><div class="progress-track large"><span id="planProgressBar"></span></div><div class="today-actions"><button class="primary-btn" id="planAddPageBtn" type="button">+ سجل صفحة</button><button class="soft-btn" id="removePageBtn" type="button">تراجع عن صفحة</button></div><p id="planRemaining">باقي لك ٢٠ صفحة لإكمال ورد اليوم.</p></article>
+        <div class="note-card"><span>✦</span><p>اجعل الخطة مرنة؛ المهم دوام الصلة بالقرآن. يمكنك تعديل عدد أيام الختمة في أي وقت، ولن تُحذف علاماتك المرجعية.</p></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button data-go="home" class="nav-item active" type="button"><span>⌂</span><small>الرئيسية</small></button>
+      <button data-go="reader" class="nav-item" type="button"><span>۞</span><small>المصحف</small></button>
+      <button data-go="review" class="nav-item" type="button"><span>✧</span><small>المراجعة</small></button>
+      <button data-go="plan" class="nav-item" type="button"><span>◷</span><small>الخطة</small></button>
+    </nav>
+    <footer class="app-footer">صُنع بمحبة لخدمة كتاب الله <span>✦</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
